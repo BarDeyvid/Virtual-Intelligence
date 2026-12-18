@@ -1,0 +1,12 @@
+[package]
+name = "fusion"
+version = "0.1.0"
+edition = "2024"
+
+authors.workspace = true
+description.workspace = true
+documentation.workspace = true
+
+[dependencies]
+aho-corasick = "1.1.5"
+deunicode = "1.6.2"

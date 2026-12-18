@@ -1,0 +1,8 @@
+[workspace]
+resolver = "3"
+members = ["crates/fusion"]
+
+[workspace.package]
+authors = ["Deyvid Barcelos"]
+description = "An MoE LLM Bad AI"
+documentation = "None"
