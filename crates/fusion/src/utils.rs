@@ -1,4 +1,4 @@
-use std::collections::HashSet;
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 use crate::ExpertContribution;
 
 /// Returns a Jaccard similarity score in [0, 1] between two strings.
@@ -66,4 +66,27 @@ pub fn calculate_committee_coeherence(contributions: Vec<ExpertContribution>) ->
     } else {
         0.0
     }
+}
+
+#[inline]
+pub fn apply_topk_gating(
+    weights: &mut BTreeMap<String, f64>,
+    top_k: Option<usize>,
+    threshold: Option<f64>
+) -> BTreeSet<String> {
+    let top_k = top_k.unwrap_or(3);
+    let threshold = threshold.unwrap_or(0.15);
+
+    let entries: Vec<(&String, &mut f64)> = weights.iter_mut().collect();
+
+    let mut active = BTreeSet::new();
+    for(i, (key, val)) in entries.into_iter().enumerate() {
+        if i < top_k && *val >= threshold {
+            active.insert(key.clone());
+        } else {
+            *val += 0.0;
+        }
+    }
+
+    active
 }
