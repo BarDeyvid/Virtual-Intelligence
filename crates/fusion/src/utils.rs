@@ -1,4 +1,5 @@
 use std::collections::HashSet;
+use crate::ExpertContribution;
 
 /// Returns a Jaccard similarity score in [0, 1] between two strings.
 #[inline]
@@ -34,6 +35,34 @@ pub fn calculate_string_similarity(s1: &str, s2: &str) -> f32 {
 
     if uni > 0 {
         inter as f32 / uni as f32
+    } else {
+        0.0
+    }
+}
+
+#[inline]
+pub fn calculate_committee_coeherence(contributions: Vec<ExpertContribution>) -> f32 {
+    if contributions.len() <= 1 {
+        return 1.0;
+    }
+
+    let compatible = |a: &str, b: &str| {
+        !(a.contains("[ERRO]") && b.contains("[ERRO]"))
+    };
+
+    let mut agree: usize = 0;
+    let mut total: usize = 0;
+
+    for (i, a) in contributions.iter().enumerate() {
+        for b in &contributions[i + 1..] {
+            if compatible(&a.response, &b.response) {
+                agree += 1;
+            }
+            total += 1;
+        }
+    }
+    if total > 0 {
+        agree as f32 / total as f32
     } else {
         0.0
     }
