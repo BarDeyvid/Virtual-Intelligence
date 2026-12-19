@@ -1,0 +1,40 @@
+use std::collections::HashSet;
+
+/// Returns a Jaccard similarity score in [0, 1] between two strings.
+#[inline]
+pub fn calculate_string_similarity(s1: &str, s2: &str) -> f32 {
+    if s1.is_empty() && s2.is_empty() {
+        return 1.0;
+    }
+    if s1.is_empty() || s2.is_empty() {
+        return 0.0;
+    }
+
+    fn tokenize(text: &str) -> HashSet<&str> {
+        text.split(|c: char| !c.is_alphanumeric() && c != '\'')
+            .filter(|tok| !tok.is_empty())
+            .collect()
+    }
+
+    let s1_lower = s1.to_lowercase();
+    let s2_lower = s2.to_lowercase();
+
+    let w1 = tokenize(&s1_lower);
+    let w2 = tokenize(&s2_lower);
+
+    if w1.is_empty() && w2.is_empty() {
+        return 1.0;
+    }
+    if w1.is_empty() || w2.is_empty() {
+        return 0.0;
+    }
+
+    let inter = w1.intersection(&w2).count();
+    let uni = w1.len() + w2.len() - inter;
+
+    if uni > 0 {
+        inter as f32 / uni as f32
+    } else {
+        0.0
+    }
+}
