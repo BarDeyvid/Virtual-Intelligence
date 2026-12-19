@@ -10,3 +10,4 @@ documentation.workspace = true
 [dependencies]
 aho-corasick = "1.1.5"
 deunicode = "1.6.2"
+embedder.workspace = true

@@ -2,11 +2,8 @@
 use aho_corasick::AhoCorasick;
 use deunicode::deunicode;
 use std::collections::BTreeMap;
-use std::ffi::c_int;
 use std::sync::LazyLock;
-// use crate::embedding::Embedder;
-
-pub struct Embedder;
+use embedder::Embedder;
 
 /// Representa a contribuição de um expert com sua resposta e metadados.
 #[derive(Debug, Clone)]
