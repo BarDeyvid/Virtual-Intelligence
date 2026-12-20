@@ -1,0 +1,20 @@
+[package]
+name = "alyssa_net"
+version = "0.1.0"
+edition = "2024"
+authors.workspace = true
+description.workspace = true
+documentation.workspace = true
+
+[dependencies]
+anyhow = "1.0.105"
+companion = { path = "../companion" }
+embedder.workspace = true
+endocrine_emotion = { path = "../endocrine_emotion" }
+experts = { path = "../experts" }
+fusion = { path = "../fusion" }
+memory = { path = "../memory" }
+llama-cpp-2 = "0.1.161"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+ureq = { version = "3.6.0", default-features = false, features = ["native-tls", "json"] }

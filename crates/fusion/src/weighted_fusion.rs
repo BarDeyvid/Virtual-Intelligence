@@ -51,6 +51,13 @@ impl<'a> WeightedFusion<'a> {
         input: &str,
         available_experts: &[String],
     ) -> BTreeMap<String, f64> {
+        Self::rule_based_weights(input, available_experts)
+    }
+
+    pub fn rule_based_weights(
+        input: &str,
+        available_experts: &[String],
+    ) -> BTreeMap<String, f64> {
         let normalized_input = deunicode(input);
         let mut weights: BTreeMap<String, f64> = available_experts
             .iter()
@@ -153,6 +160,10 @@ impl<'a> WeightedFusion<'a> {
 
     /// Detecta a emoção a partir do input do usuário.
     pub fn detect_emotion_from_input(&self, input: &str) -> String {
+        Self::detect_emotion(input)
+    }
+
+    pub fn detect_emotion(input: &str) -> String {
         let lower_input = input.to_lowercase();
 
         const EMOTION_KEYWORDS: &[(&str, &[&str])] = &[

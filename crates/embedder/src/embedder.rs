@@ -87,6 +87,10 @@ pub struct Embedder {
 }
 
 impl Embedder {
+    pub fn backend(&self) -> &LlamaBackend {
+        &self.backend
+    }
+
     pub fn new(config_path: impl AsRef<Path>) -> Result<Self> {
         let config_path = config_path.as_ref().to_path_buf();
         let mut config = Config::load_or_create(&config_path)?;

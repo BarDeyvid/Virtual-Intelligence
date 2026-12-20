@@ -1,8 +1,11 @@
 [workspace]
 resolver = "3"
-members = ["crates/fusion"]
+members = ["crates/embedder", "crates/endocrine_emotion", "crates/fusion", "crates/companion", "crates/experts", "crates/memory", "crates/alyssa_net"]
 
 [workspace.package]
 authors = ["Deyvid Barcelos"]
 description = "An MoE LLM Bad AI"
 documentation = "None"
+
+[workspace.dependencies]
+embedder = { path = "crates/embedder"}

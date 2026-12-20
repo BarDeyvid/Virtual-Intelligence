@@ -1,0 +1,13 @@
+[package]
+name = "memory"
+version = "0.1.0"
+edition = "2024"
+authors.workspace = true
+description.workspace = true
+documentation.workspace = true
+
+[dependencies]
+embedder.workspace = true
+endocrine_emotion = { path = "../endocrine_emotion" }
+rusqlite = { version = "0.44.0", default-features = false, features = ["bundled"] }
+regex = "1.13.2"
